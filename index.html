@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>IslamicStarTile Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/islamicstartile_engine.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">InnovArt 2027 Offline Studio</p>
+      <h1>IslamicStarTile</h1>
+      <p class="subtitle">Hankin polygons-in-contact star rosettes, interlace strapwork, zellige bills of materials, and laser-ready SVG geometry.</p>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" type="button" class="secondary">Toggle theme</button>
+      <button id="printButton" type="button" class="secondary">Print brief</button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <aside class="control-panel" aria-label="Studio controls">
+      <section class="control-section">
+        <h2>Pattern preset</h2>
+        <label for="presetSelect">Architectural preset</label>
+        <select id="presetSelect"></select>
+        <p id="presetDescription" class="help-text"></p>
+      </section>
+
+      <section class="control-section">
+        <h2>Base tessellation</h2>
+        <label for="familySelect">Family</label>
+        <select id="familySelect">
+          <option value="square_4444">square_4444 - 4.4.4.4 square grid</option>
+          <option value="hex_666">hex_666 - 6.6.6 hexagonal grid</option>
+          <option value="oct_sq_488">oct_sq_488 - 4.8.8 octagon and square</option>
+          <option value="dodec_hex_4612">dodec_hex_4612 - 4.6.12 rosette net</option>
+        </select>
+        <div class="two-col">
+          <label for="colsInput">Columns
+            <input id="colsInput" type="number" min="1" max="12" step="1">
+          </label>
+          <label for="rowsInput">Rows
+            <input id="rowsInput" type="number" min="1" max="12" step="1">
+          </label>
+        </div>
+        <label for="edgeLengthInput">Base edge length mm</label>
+        <input id="edgeLengthInput" type="number" min="10" max="120" step="0.5">
+      </section>
+
+      <section class="control-section">
+        <h2>Hankin construction</h2>
+        <div class="range-row">
+          <label for="thetaRange">Contact angle theta</label>
+          <output id="thetaOutput" for="thetaRange thetaInput"></output>
+        </div>
+        <input id="thetaRange" type="range" min="15" max="75" step="0.1">
+        <input id="thetaInput" type="number" min="15" max="75" step="0.1" aria-label="theta degrees">
+
+        <div class="range-row">
+          <label for="deltaRange">Midpoint split delta</label>
+          <output id="deltaOutput" for="deltaRange deltaInput"></output>
+        </div>
+        <input id="deltaRange" type="range" min="0" max="0.35" step="0.005">
+        <input id="deltaInput" type="number" min="0" max="0.35" step="0.005" aria-label="delta ratio">
+
+        <div class="range-row">
+          <label for="widthRange">Ribbon width mm</label>
+          <output id="widthOutput" for="widthRange widthInput"></output>
+        </div>
+        <input id="widthRange" type="range" min="0.2" max="12" step="0.1">
+        <input id="widthInput" type="number" min="0.2" max="20" step="0.1" aria-label="ribbon width millimeters">
+      </section>
+
+      <section class="control-section">
+        <h2>Finish</h2>
+        <label for="paletteSelect">Color palette</label>
+        <select id="paletteSelect">
+          <option value="alhambra_cobalt_gold">Alhambra Cobalt and Gold</option>
+          <option value="zellige_terracotta_emerald">Zellige Terracotta and Emerald</option>
+          <option value="cedar_marquetry">Cedar Marquetry</option>
+          <option value="architectural_blueprint">Architectural Blueprint</option>
+        </select>
+        <label class="check-row" for="constructionToggle">
+          <input id="constructionToggle" type="checkbox">
+          Show faint construction polygons
+        </label>
+      </section>
+
+      <section class="control-section export-grid" aria-label="Export controls">
+        <h2>Exports</h2>
+        <button id="svgExport" type="button">SVG studio file</button>
+        <button id="csvExport" type="button">CSV fabrication data</button>
+        <button id="markdownExport" type="button">Markdown brief</button>
+        <button id="jsonExport" type="button">JSON workspace</button>
+      </section>
+
+      <section class="control-section">
+        <h2>Studio status</h2>
+        <p id="statusLine" class="status-line" role="status" aria-live="polite">Ready.</p>
+      </section>
+    </aside>
+
+    <section class="canvas-column">
+      <article class="canvas-card">
+        <div class="card-heading">
+          <div>
+            <h2>Star-rosette and interlace strapwork</h2>
+            <p>Exact mm construction with over and under halo cues.</p>
+          </div>
+          <div id="patternMetrics" class="metric-strip"></div>
+        </div>
+        <canvas id="patternCanvas" aria-label="Interactive star rosette and interlace strapwork canvas"></canvas>
+      </article>
+
+      <article class="canvas-card">
+        <div class="card-heading">
+          <div>
+            <h2>Single-polygon Hankin ray geometry</h2>
+            <p>Contact angle, split midpoint, finite corner joins, and star-point apex angle.</p>
+          </div>
+          <div id="diagramMetrics" class="metric-strip"></div>
+        </div>
+        <canvas id="diagramCanvas" aria-label="Single polygon Hankin ray geometry diagram"></canvas>
+      </article>
+
+      <article class="canvas-card export-preview-card">
+        <div class="card-heading">
+          <div>
+            <h2>Export preview</h2>
+            <p>Concise fabrication brief generated locally.</p>
+          </div>
+        </div>
+        <pre id="exportPreview" tabindex="0"></pre>
+      </article>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript">IslamicStarTile requires JavaScript for its local geometric engine. No network service is used.</p>
+  </noscript>
+</body>
+</html>
