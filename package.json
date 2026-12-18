@@ -1,0 +1,24 @@
+{
+  "name": "islamicstartile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Hankin polygons-in-contact Islamic geometric star-rosette, interlace strapwork, and laser fabrication studio.",
+  "main": "src/islamicstartile_engine.js",
+  "scripts": {
+    "test": "node --test tests/islamicstartile.test.mjs",
+    "check": "node --check src/islamicstartile_engine.js && node --check src/app.js && node --check sw.js && node --check scripts/generate_icons.mjs && node --check tests/islamicstartile.test.mjs",
+    "icons": "node scripts/generate_icons.mjs"
+  },
+  "keywords": [
+    "islamic-geometry",
+    "hankin",
+    "star-rosette",
+    "zellige",
+    "strapwork",
+    "svg",
+    "offline-first"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {}
+}
